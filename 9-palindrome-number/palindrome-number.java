@@ -1,15 +1,24 @@
 class Solution {
     public boolean isPalindrome(int x) {
         if(x<0)return false;
-        int og = x;
-        int rev = 0 ; 
-        while(x!=0){
-            int n = x%10;
-            rev = rev*10+n;
+        int real = x;
+        int fake = 0;
+
+
+        while(x>0){
+            int temp = x%10;
+
+
+        
             x = x/10;
+            fake = fake *10 + temp;
+
+
+
+
 
         }
-        return og ==rev;
+        return real ==fake;
         
     }
 }
