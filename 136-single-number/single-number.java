@@ -1,15 +1,31 @@
 class Solution {
     public int singleNumber(int[] nums) {
-        // USING HASHSET 
+
+        // using mathematics 
+        int uniqueSum = 0;
+        int sum = 0;
         HashSet<Integer> set = new HashSet<>();
-        for(int num : nums){
-            if(set.contains(num))set.remove(num);
-            else{
-                set.add(num);
-            }
-            
+
+        for(int num:nums){
+            sum+=num;
+            if(set.add(num))uniqueSum+=num;
         }
-        return set.stream().findFirst().get();
+        return (2*uniqueSum)-sum;
+
+    
+
+
+
+        // USING HASHSET 
+        // HashSet<Integer> set = new HashSet<>();
+        // for(int num : nums){
+        //     if(set.contains(num))set.remove(num);
+        //     else{
+        //         set.add(num);
+        //     }
+            
+        // }
+        // return set.stream().findFirst().get();
         // for(int num:set)return num;
         // return -1;
         // Iterator<Integer> it = set.iterator();
