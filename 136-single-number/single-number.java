@@ -1,10 +1,18 @@
 class Solution {
     public int singleNumber(int[] nums) {
+        // USING HASHSET 
+        HashSet<Integer> set = new HashSet<>();
+        for(int num : nums){
+            if(set.contains(num))set.remove(num);
+            else{
+                set.add(num);
+            }
+            
+        }
+        return set.iterator().next();
+
+
         // using xor;
-        
-       
-
-
         // int xor = nums[0];
         // for(int i = 1 ; i<nums.length;i++){
         //     xor^=nums[i];
@@ -25,15 +33,15 @@ class Solution {
 
          // and using 2 for loops 
 
-         int n = nums.length;
-         for(int i = 0;i<n ; i++){
-            int count = 0 ; 
-            for(int j = 0 ; j<n;j++){
-                if(nums[i]==nums[j])count++;
-            }
-            if(count==1)return nums[i];
-         }
-         return -1;
+        //  int n = nums.length;
+        //  for(int i = 0;i<n ; i++){
+        //     int count = 0 ; 
+        //     for(int j = 0 ; j<n;j++){
+        //         if(nums[i]==nums[j])count++;
+        //     }
+        //     if(count==1)return nums[i];
+        //  }
+        //  return -1;
 
 
 
