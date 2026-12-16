@@ -9,8 +9,10 @@ class Solution {
             }
             
         }
-        Iterator<Integer> it = set.iterator();
-        return it.next();
+        for(int num:set)return num;
+        return -1;
+        // Iterator<Integer> it = set.iterator();
+        // return it.next();
         // return set.iterator().next();
 
 
