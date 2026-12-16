@@ -1,16 +1,27 @@
 class Solution {
     public int singleNumber(int[] nums) {
 
-        // using mathematics 
-        int uniqueSum = 0;
-        int sum = 0;
-        HashSet<Integer> set = new HashSet<>();
-
-        for(int num:nums){
-            sum+=num;
-            if(set.add(num))uniqueSum+=num;
+        // finally sorting 
+        Arrays.sort(nums);
+        for(int i = 0;i<nums.length-1;i+=2){
+            if(nums[i]!=nums[i+1])return nums[i];
         }
-        return (2*uniqueSum)-sum;
+        return nums[nums.length-1];
+
+
+
+
+
+        // using mathematics 
+        // int uniqueSum = 0;
+        // int sum = 0;
+        // HashSet<Integer> set = new HashSet<>();
+
+        // for(int num:nums){
+        //     sum+=num;
+        //     if(set.add(num))uniqueSum+=num;
+        // }
+        // return (2*uniqueSum)-sum;
 
     
 
