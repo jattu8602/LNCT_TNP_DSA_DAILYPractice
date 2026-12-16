@@ -1,8 +1,8 @@
 class Solution {
     public int singleNumber(int[] nums) {
         // using xor;
-        // using hashmap : increment value and return the asnwer using entryset iteration 
-        // and using 2 for loops 
+        
+       
 
 
         // int xor = nums[0];
@@ -10,18 +10,30 @@ class Solution {
         //     xor^=nums[i];
         // }
         // return xor;
+// using hashmap : increment value and return the asnwer using entryset iteration 
+        // HashMap<Integer , Integer > map = new HashMap<>();
+        // for(int num : nums){
+        //     map.put(num , map.getOrDefault(num, 0)+1);
 
-        HashMap<Integer , Integer > map = new HashMap<>();
-        for(int num : nums){
-            map.put(num , map.getOrDefault(num, 0)+1);
+        // }
 
-        }
+        // for(Map.Entry<Integer, Integer> entry: map.entrySet()){
+        //     if(entry.getValue()==1)return entry.getKey();
 
-        for(Map.Entry<Integer, Integer> entry: map.entrySet()){
-            if(entry.getValue()==1)return entry.getKey();
+        // }
+        // return -1;
 
-        }
-        return -1;
+         // and using 2 for loops 
+
+         int n = nums.length;
+         for(int i = 0;i<n ; i++){
+            int count = 0 ; 
+            for(int j = 0 ; j<n;j++){
+                if(nums[i]==nums[j])count++;
+            }
+            if(count==1)return nums[i];
+         }
+         return -1;
 
 
 
