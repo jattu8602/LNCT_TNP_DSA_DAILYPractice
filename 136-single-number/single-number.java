@@ -9,8 +9,9 @@ class Solution {
             }
             
         }
-        for(int num:set)return num;
-        return -1;
+        return set.stream().findFirst().get();
+        // for(int num:set)return num;
+        // return -1;
         // Iterator<Integer> it = set.iterator();
         // return it.next();
         // return set.iterator().next();
